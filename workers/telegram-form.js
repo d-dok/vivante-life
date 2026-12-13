@@ -146,8 +146,8 @@ ${table('По источникам', bySource)}${table('По местам на �
 
 const SITE_URL = 'https://vivante-life.eu/maldives/';
 const PROGRAM_URL = `${SITE_URL}?utm_source=telegram&utm_medium=bot#rhythm`;
-// Политика конфиденциальности (DEN-534) ещё не готова. Пока адрес пустой, строка со ссылкой не показывается.
-const PRIVACY_URL = '';
+// Политика конфиденциальности (DEN-534). Пустая строка скрывает строку согласия в приветствии.
+const PRIVACY_URL = 'https://vivante-life.eu/maldives/privacy/';
 const TEST_LABEL = 'mld_test';
 
 // Тарифы, как на странице. until — последний день тарифа включительно (по Москве).
@@ -339,7 +339,7 @@ async function sendWelcome(env, chatId, from, label) {
     '<b>Что входит:</b> трансфер Мале — Диффуши — Мале, проживание в 2-местном номере, трёхразовое питание, 5 экскурсий, фото- и видеосъёмка.',
     '',
     'Запишитесь или задайте вопрос — я отвечу вам лично.',
-    PRIVACY_URL ? `\n<a href="${PRIVACY_URL}">Политика конфиденциальности</a>` : '',
+    PRIVACY_URL ? `\n<i>Продолжая общение в боте, вы соглашаетесь с обработкой ваших данных согласно <a href="${PRIVACY_URL}">политике конфиденциальности</a>.</i>` : '',
   ];
   const text = lines.filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n').trim();
   return send(env, chatId, text, {
