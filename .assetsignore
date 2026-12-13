@@ -1,0 +1,10 @@
+.git
+.github
+.claude
+workers
+CLAUDE.md
+README.md
+CNAME
+wrangler.jsonc
+.assetsignore
+node_modules
