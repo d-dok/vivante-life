@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers static assets: used only for preview deployments of the site.
+  // Production stays on GitHub Pages (vivante-life.eu).
+  "name": "vivante-life",
+  "compatibility_date": "2026-12-13",
+  "assets": {
+    "directory": "./"
+  }
+}
