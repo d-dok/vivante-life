@@ -31,3 +31,5 @@ python3 -c "import re,json;s=open('maldives/index.html').read();json.loads(re.se
 - Commit messages are short, imperative English, e.g. "Update price tiers: new dates and booking terms".
 - Keep diffs minimal so the history of the 14 MB file stays reviewable.
 - Worker changes must be deployed in Cloudflare by Dennis; say so whenever the worker changes.
+- Changes to `/maldives/` go through a preview first. Cloudflare serves a preview of every non-main branch and PR (`<hash>-vivante-life.dennis-dok.workers.dev`; `main` is at `vivante-life.dennis-dok.workers.dev`). Put the preview link in the PR and merge only after Dennis approves it. The form on a preview does not submit (the worker allows only `vivante-life.eu`).
+- Preview config lives in `wrangler.jsonc`, `.assetsignore` and `_headers` (noindex). Production stays on GitHub Pages.
