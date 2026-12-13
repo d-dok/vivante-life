@@ -5,5 +5,7 @@
   "compatibility_date": "2026-12-13",
   "assets": {
     "directory": "./"
-  }
+  },
+  // Required by Workers Builds for PR preview deployments (`wrangler preview`).
+  "previews": {}
 }
